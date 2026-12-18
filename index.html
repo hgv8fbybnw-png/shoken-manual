@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>証券口座マニュアル集</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f9,#0c111b);--card:light-dark(#ffffff,#1b2130);--ink:light-dark(#1a2233,#eef1f6);--soft:light-dark(#5b6475,#aab3c2);--line:light-dark(#dbe3f0,#283045);--c:#0b3a82;--go:light-dark(#0b3a82,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "M PLUS Rounded 1c",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#0b3a82;color:#fff;padding:52px 20px 40px;border-bottom:8px solid #e60012}
+header div{max-width:760px;margin:0 auto}
+header h1{margin:0 0 12px;font-size:clamp(32px,8vw,46px);line-height:1.15;font-weight:800}
+header p{margin:0;font-size:17px;color:#d6e2f6}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:14px}
+.m{display:flex;align-items:stretch;background:var(--card);border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .15s}
+.m:active{transform:scale(.98)}
+.m:focus-visible{outline:3px solid #5b8def;outline-offset:3px}
+.side{flex:none;width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--c);color:#fff;font-weight:800;line-height:1.1}
+.side b{font-size:30px}.side small{font-size:13px}
+.body{padding:18px 16px;flex:1}
+.body h3{margin:0 0 4px;font-size:20px;line-height:1.35}
+.body p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.go{font-weight:800;font-size:15px;color:var(--go)}
+@media(max-width:420px){.side{width:70px}.side b{font-size:24px}}
+</style>
+<header><div><h1>証券口座マニュアル集</h1><p>使う証券会社を選んで、マニュアルをタップしてください。スマホの画面写真つきで、手順どおりに口座開設を申し込めます。</p></div></header>
+<main id="list"></main>
+<script>
+{
+const L=[
+['matsui.html','松井証券FX','口座開設','メール登録から個人情報の入力、本人確認書類の提出方法を選ぶまで',21],
+['fxtf.html','GW証券 FXTF','口座開設','申込口座の選択から出金先口座の入力、認証コード、確認書類の提出まで',30],
+['fujitomi.html','フジトミ証券 FITS','口座開設（商品先物取引）','交付書面への同意から個人情報の入力、本人確認書類のアップロード、申込みまで',24],
+['funds.html','Funds（ファンズ）','口座開設','会員登録とメール確認から、お客様情報の入力、マイナンバーカードと顔写真の撮影まで',26],
+['webull.html','ウィブル証券（Webull）','口座開設','電話番号の登録からアプリでのログイン、情報入力、マイナンバーカードでの本人確認、提出まで',37],
+['okj.html','OKJ（オーケーコイン・ジャパン）','口座開設（暗号資産）','メール・電話番号の登録から、アプリでのパスキー作成、マイナンバーカードの読み取り、基本情報の提出まで',44]];
+document.getElementById('list').innerHTML=L.map(([h,n,k,d,st])=>`<a class="m" href="${h}"><div class="side"><b>${st}</b><small>ステップ</small></div><div class="body"><h3>${n}</h3><p>${k}｜${d}</p><span class="go">マニュアルを開く →</span></div></a>`).join('');
+}
+</script>
+</body></html>
